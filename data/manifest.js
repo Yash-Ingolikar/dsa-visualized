@@ -51,6 +51,90 @@ DSA.manifest = {
    "difficulty": "E",
    "pattern": "arrays-hashing"
   },
+  "binary-search": {
+   "path": "problems/binary-search/binary-search.js",
+   "number": 704,
+   "title": "Binary Search",
+   "difficulty": "E",
+   "pattern": "binary-search"
+  },
+  "capacity-to-ship-packages-within-d-days": {
+   "path": "problems/binary-search/capacity-to-ship-packages-within-d-days.js",
+   "number": 1011,
+   "title": "Capacity To Ship Packages Within D Days",
+   "difficulty": "M",
+   "pattern": "binary-search"
+  },
+  "find-first-and-last-position-of-element-in-sorted-array": {
+   "path": "problems/binary-search/find-first-and-last-position-of-element-in-sorted-array.js",
+   "number": 34,
+   "title": "Find First and Last Position of Element in Sorted Array",
+   "difficulty": "M",
+   "pattern": "binary-search"
+  },
+  "find-minimum-in-rotated-sorted-array": {
+   "path": "problems/binary-search/find-minimum-in-rotated-sorted-array.js",
+   "number": 153,
+   "title": "Find Minimum in Rotated Sorted Array",
+   "difficulty": "M",
+   "pattern": "binary-search"
+  },
+  "koko-eating-bananas": {
+   "path": "problems/binary-search/koko-eating-bananas.js",
+   "number": 875,
+   "title": "Koko Eating Bananas",
+   "difficulty": "M",
+   "pattern": "binary-search"
+  },
+  "search-a-2d-matrix": {
+   "path": "problems/binary-search/search-a-2d-matrix.js",
+   "number": 74,
+   "title": "Search a 2D Matrix",
+   "difficulty": "M",
+   "pattern": "binary-search"
+  },
+  "search-in-rotated-sorted-array": {
+   "path": "problems/binary-search/search-in-rotated-sorted-array.js",
+   "number": 33,
+   "title": "Search in Rotated Sorted Array",
+   "difficulty": "M",
+   "pattern": "binary-search"
+  },
+  "search-insert-position": {
+   "path": "problems/binary-search/search-insert-position.js",
+   "number": 35,
+   "title": "Search Insert Position",
+   "difficulty": "E",
+   "pattern": "binary-search"
+  },
+  "contiguous-array": {
+   "path": "problems/prefix-sum/contiguous-array.js",
+   "number": 525,
+   "title": "Contiguous Array",
+   "difficulty": "M",
+   "pattern": "prefix-sum"
+  },
+  "find-pivot-index": {
+   "path": "problems/prefix-sum/find-pivot-index.js",
+   "number": 724,
+   "title": "Find Pivot Index",
+   "difficulty": "E",
+   "pattern": "prefix-sum"
+  },
+  "range-sum-query-immutable": {
+   "path": "problems/prefix-sum/range-sum-query-immutable.js",
+   "number": 303,
+   "title": "Range Sum Query - Immutable",
+   "difficulty": "E",
+   "pattern": "prefix-sum"
+  },
+  "subarray-sum-equals-k": {
+   "path": "problems/prefix-sum/subarray-sum-equals-k.js",
+   "number": 560,
+   "title": "Subarray Sum Equals K",
+   "difficulty": "M",
+   "pattern": "prefix-sum"
+  },
   "best-time-to-buy-and-sell-stock": {
    "path": "problems/sliding-window/best-time-to-buy-and-sell-stock.js",
    "number": 121,
@@ -188,6 +272,9 @@ DSA.manifest = {
  "patterns": {
   "arrays-hashing": {
    "path": "patterns/arrays-hashing.js"
+  },
+  "binary-search": {
+   "path": "patterns/binary-search.js"
   },
   "sliding-window": {
    "path": "patterns/sliding-window.js"

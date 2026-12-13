@@ -272,6 +272,69 @@
     }
   };
 
+  /* ---------------- stack (vertical, top at the top) ---------------- */
+  R.stack = {
+    create: function (el) {
+      el.classList.add("v-stack");
+      const box = h("div", "v-stack-box");
+      el.appendChild(box);
+      return { el: el, box: box, chips: new Map() };
+    },
+    update: function (st, spec) {
+      label(st.el, spec.label || "stack (top ↑)");
+      const items = spec.items || [];
+      const keys = items.map(function (_, i) { return spec.keys ? String(spec.keys[i]) : String(i); });
+      reconcile(st.box, st.chips, keys, function () { return h("div", "v-chip v-stack-item"); });
+      items.forEach(function (it, i) {
+        const e = st.chips.get(keys[i]);
+        const obj = it !== null && typeof it === "object";
+        e.className = "v-chip v-stack-item " + ((obj && it.cls) || "") + (i === items.length - 1 ? " top" : "");
+        e.textContent = obj ? it.text : String(it);
+        st.box.appendChild(e); // DOM order = bottom..top; CSS column-reverse puts top first
+      });
+      st.box.classList.toggle("is-empty", items.length === 0);
+      st.box.setAttribute("data-empty", spec.empty || "empty");
+    }
+  };
+
+  /* ---------------- grid (2-D matrix) ---------------- */
+  R.grid = {
+    create: function (el) {
+      el.classList.add("v-grid");
+      const box = h("div", "v-grid-box");
+      el.appendChild(box);
+      return { el: el, box: box };
+    },
+    update: function (st, spec) {
+      label(st.el, spec.label);
+      const rows = spec.values || [];
+      const cols = rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0);
+      const width = st.el.clientWidth || 500;
+      const size = Math.max(24, Math.min(spec.cellSize || 48, Math.floor((width - 30) / Math.max(cols, 1)) - 4));
+      st.box.style.gridTemplateColumns = "22px repeat(" + cols + ", " + size + "px)";
+      const want = (rows.length + 1) * (cols + 1);
+      if (st.box.children.length !== want) {
+        st.box.innerHTML = "";
+        for (let k = 0; k < want; k++) st.box.appendChild(h("div"));
+      }
+      const kids = st.box.children;
+      for (let c = 0; c <= cols; c++) { kids[c].className = "v-grid-idx"; kids[c].textContent = c === 0 ? "" : c - 1; }
+      rows.forEach(function (row, r) {
+        const base = (r + 1) * (cols + 1);
+        kids[base].className = "v-grid-idx";
+        kids[base].textContent = r;
+        for (let c = 0; c < cols; c++) {
+          const e = kids[base + c + 1];
+          const v = row[c];
+          e.className = "v-cell v-gcell " + ((spec.marks && spec.marks[r + "," + c]) || "");
+          e.style.width = e.style.height = size + "px";
+          e.style.fontSize = Math.max(10, Math.min(16, size * 0.36)) + "px";
+          e.textContent = v === null || v === undefined ? "" : v;
+        }
+      });
+    }
+  };
+
   /* ---------------- stage: renders all visuals of a frame ---------------- */
   viz.Stage = function (root) {
     const pool = new Map();
