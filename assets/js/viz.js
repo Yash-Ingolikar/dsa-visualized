@@ -192,8 +192,9 @@
       const a = spec.area;
       if (a && a.from != null && a.to != null) {
         st.area.style.opacity = 1;
-        st.area.style.left = x(Math.min(a.from, a.to)) + size / 2 + "px";
-        st.area.style.width = Math.abs(x(a.to) - x(a.from)) + "px";
+        // full: cover whole bars (histogram rectangles); default spans centre to centre (containers)
+        st.area.style.left = x(Math.min(a.from, a.to)) + (a.full ? 0 : size / 2) + "px";
+        st.area.style.width = Math.abs(x(a.to) - x(a.from)) + (a.full ? size : 0) + "px";
         st.area.style.height = a.height * unit + "px";
         st.area.style.top = base - a.height * unit + "px";
         st.area.setAttribute("data-label", a.label || "");

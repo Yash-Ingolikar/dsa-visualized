@@ -184,6 +184,55 @@ DSA.manifest = {
    "difficulty": "H",
    "pattern": "sliding-window"
   },
+  "car-fleet": {
+   "path": "problems/stack/car-fleet.js",
+   "number": 853,
+   "title": "Car Fleet",
+   "difficulty": "M",
+   "pattern": "stack"
+  },
+  "daily-temperatures": {
+   "path": "problems/stack/daily-temperatures.js",
+   "number": 739,
+   "title": "Daily Temperatures",
+   "difficulty": "M",
+   "pattern": "stack"
+  },
+  "decode-string": {
+   "path": "problems/stack/decode-string.js",
+   "number": 394,
+   "title": "Decode String",
+   "difficulty": "M",
+   "pattern": "stack"
+  },
+  "evaluate-reverse-polish-notation": {
+   "path": "problems/stack/evaluate-reverse-polish-notation.js",
+   "number": 150,
+   "title": "Evaluate Reverse Polish Notation",
+   "difficulty": "M",
+   "pattern": "stack"
+  },
+  "largest-rectangle-in-histogram": {
+   "path": "problems/stack/largest-rectangle-in-histogram.js",
+   "number": 84,
+   "title": "Largest Rectangle in Histogram",
+   "difficulty": "H",
+   "pattern": "stack"
+  },
+  "min-stack": {
+   "path": "problems/stack/min-stack.js",
+   "number": 155,
+   "title": "Min Stack",
+   "difficulty": "M",
+   "pattern": "stack"
+  },
+  "valid-parentheses": {
+   "path": "problems/stack/valid-parentheses.js",
+   "number": 20,
+   "title": "Valid Parentheses",
+   "difficulty": "E",
+   "pattern": "stack"
+  },
   "3sum": {
    "path": "problems/two-pointers/3sum.js",
    "number": 15,
@@ -276,8 +325,14 @@ DSA.manifest = {
   "binary-search": {
    "path": "patterns/binary-search.js"
   },
+  "prefix-sum": {
+   "path": "patterns/prefix-sum.js"
+  },
   "sliding-window": {
    "path": "patterns/sliding-window.js"
+  },
+  "stack": {
+   "path": "patterns/stack.js"
   },
   "two-pointers": {
    "path": "patterns/two-pointers.js"
