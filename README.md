@@ -2,7 +2,7 @@
 
 **Live site:** https://yash-ingolikar.github.io/dsa-visualized/
 
-200 LeetCode problems grouped by pattern, in an 8-week order, with:
+200 LeetCode problems grouped by pattern (120 core + 80 stretch), in an 8-week order, with:
 
 - **Java solutions** for every animated problem, from brute force to optimal, with the problem statement and complexity in the file, and self-tests in `main()`.
 - **Step-by-step animations**: run the brute force and the optimal approach on your own input, step forwards and backwards, and watch the running Java line highlight.

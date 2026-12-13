@@ -20,7 +20,7 @@
 html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(--font); }
 a { color: var(--accent2); text-decoration: none; }
 a:hover { text-decoration: underline; }
-code { font-family: var(--mono); font-size: .88em; background: var(--panel2); padding: 1px 6px; border-radius: 5px; }
+code { font-variant-ligatures: none; font-family: var(--mono); font-size: .88em; background: var(--panel2); padding: 1px 6px; border-radius: 5px; }
 h1, h2, h3 { font-family: var(--head); line-height: 1.2; letter-spacing: -.01em; }
 h1 { font-size: 30px; margin: 6px 0 8px; }
 h2 { font-size: 20px; margin: 0 0 12px; }
@@ -58,6 +58,8 @@ main { margin-left: var(--sb-w); padding: 28px 44px 80px; max-width: 1280px; }
 .sb-prob { display: flex; align-items: center; gap: 8px; padding: 4px 16px 4px 30px; color: var(--muted); font-size: 13.5px; }
 .sb-prob:hover { background: var(--panel); text-decoration: none; color: var(--text); }
 .sb-prob.anim { color: var(--text); }
+.sb-prob.stretch .sb-title { font-style: italic; opacity: .7; }
+.core { font-size: 11px; font-weight: 600; color: var(--good); }
 .sb-prob.active { background: var(--panel2); color: var(--text); box-shadow: inset 3px 0 var(--accent); }
 .sb-num { font-family: var(--mono); font-size: 11.5px; min-width: 34px; color: var(--muted); }
 .sb-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -130,7 +132,7 @@ main { margin-left: var(--sb-w); padding: 28px 44px 80px; max-width: 1280px; }
 .tmpl { margin: 16px 0; }
 
 /* ---------- code ---------- */
-pre.code, .pl-code { font-family: var(--mono); font-size: 13px; line-height: 1.65; background: #0b0d11; border: 1px solid var(--line); border-radius: 12px; margin: 0; overflow: auto; padding: 10px 0; }
+pre.code, .pl-code { font-variant-ligatures: none; font-family: var(--mono); font-size: 13px; line-height: 1.65; background: #0b0d11; border: 1px solid var(--line); border-radius: 12px; margin: 0; overflow: auto; padding: 10px 0; }
 .cl { display: flex; white-space: pre; padding-right: 14px; transition: background .2s; }
 .ln { color: #4a5266; min-width: 42px; text-align: right; padding-right: 14px; user-select: none; flex: none; }
 .cl.active { background: rgba(255,122,89,.16); box-shadow: inset 3px 0 var(--accent); }

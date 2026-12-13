@@ -2,6 +2,34 @@
 window.DSA = window.DSA || {};
 DSA.manifest = {
  "problems": {
+  "3sum": {
+   "path": "problems/two-pointers/3sum.js",
+   "number": 15,
+   "title": "3Sum",
+   "difficulty": "M",
+   "pattern": "two-pointers"
+  },
+  "4sum": {
+   "path": "problems/two-pointers/4sum.js",
+   "number": 18,
+   "title": "4Sum",
+   "difficulty": "M",
+   "pattern": "two-pointers"
+  },
+  "container-with-most-water": {
+   "path": "problems/two-pointers/container-with-most-water.js",
+   "number": 11,
+   "title": "Container With Most Water",
+   "difficulty": "M",
+   "pattern": "two-pointers"
+  },
+  "merge-sorted-array": {
+   "path": "problems/two-pointers/merge-sorted-array.js",
+   "number": 88,
+   "title": "Merge Sorted Array",
+   "difficulty": "E",
+   "pattern": "two-pointers"
+  },
   "move-zeroes": {
    "path": "problems/two-pointers/move-zeroes.js",
    "number": 283,
@@ -16,11 +44,39 @@ DSA.manifest = {
    "difficulty": "E",
    "pattern": "two-pointers"
   },
+  "sort-colors": {
+   "path": "problems/two-pointers/sort-colors.js",
+   "number": 75,
+   "title": "Sort Colors",
+   "difficulty": "M",
+   "pattern": "two-pointers"
+  },
+  "squares-of-a-sorted-array": {
+   "path": "problems/two-pointers/squares-of-a-sorted-array.js",
+   "number": 977,
+   "title": "Squares of a Sorted Array",
+   "difficulty": "E",
+   "pattern": "two-pointers"
+  },
+  "trapping-rain-water": {
+   "path": "problems/two-pointers/trapping-rain-water.js",
+   "number": 42,
+   "title": "Trapping Rain Water",
+   "difficulty": "H",
+   "pattern": "two-pointers"
+  },
   "two-sum-ii-input-array-is-sorted": {
    "path": "problems/two-pointers/two-sum-ii-input-array-is-sorted.js",
    "number": 167,
    "title": "Two Sum II - Input Array Is Sorted",
    "difficulty": "M",
+   "pattern": "two-pointers"
+  },
+  "valid-palindrome-ii": {
+   "path": "problems/two-pointers/valid-palindrome-ii.js",
+   "number": 680,
+   "title": "Valid Palindrome II",
+   "difficulty": "E",
    "pattern": "two-pointers"
   },
   "valid-palindrome": {

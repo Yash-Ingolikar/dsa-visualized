@@ -53,7 +53,7 @@ window.DSA = window.DSA || {};
     const out = [];
     for (const pat of D.roadmap.patterns) {
       for (const row of pat.problems) {
-        out.push({ number: row[0], title: row[1], difficulty: row[2], slug: row[3], pattern: pat.id });
+        out.push({ number: row[0], title: row[1], difficulty: row[2], slug: row[3], pattern: pat.id, core: row[4] === 1 });
       }
     }
     // Animated problems that are not listed in the roadmap still show up under their pattern.
@@ -61,7 +61,7 @@ window.DSA = window.DSA || {};
     for (const slug in D.manifest.problems) {
       if (known.has(slug)) continue;
       const m = D.manifest.problems[slug];
-      out.push({ number: m.number, title: m.title, difficulty: m.difficulty, slug: slug, pattern: m.pattern, extra: true });
+      out.push({ number: m.number, title: m.title, difficulty: m.difficulty, slug: slug, pattern: m.pattern, core: false, extra: true });
     }
     return out;
   };

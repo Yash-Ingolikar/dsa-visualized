@@ -31,7 +31,7 @@
         '<div class="sb-problems">' +
         (q ? shown : probs).map(function (p) {
           const st = prog[p.slug] ? prog[p.slug].status : "";
-          return '<a class="sb-prob' + (p.slug === activeSlug ? " active" : "") + (D.isAnimated(p.slug) ? " anim" : "") + '" href="#/problem/' + p.slug + '">' +
+          return '<a class="sb-prob' + (p.core ? "" : " stretch") + (p.slug === activeSlug ? " active" : "") + (D.isAnimated(p.slug) ? " anim" : "") + '" href="#/problem/' + p.slug + '">' +
             '<span class="sb-status ' + st + '"></span>' +
             '<span class="sb-num">' + p.number + "</span>" +
             '<span class="sb-title">' + esc(p.title) + "</span>" +
@@ -70,23 +70,26 @@
     const all = D.allRoadmapProblems();
     const prog = D.progress.all();
     const solved = all.filter(function (p) { return prog[p.slug] && prog[p.slug].status === "solved"; }).length;
+    const core = all.filter(function (p) { return p.core; });
+    const coreSolved = core.filter(function (p) { return prog[p.slug] && prog[p.slug].status === "solved"; }).length;
     const animated = all.filter(function (p) { return D.isAnimated(p.slug); }).length;
     let weeks = "";
     D.roadmap.weeks.forEach(function (w) {
       const pats = w.patterns.map(D.patternInfo);
       weeks += '<div class="week"><div class="week-n">Week ' + w.week + '</div><h3>' + esc(w.title) + "</h3>" +
         (pats.length ? pats.map(function (p) {
-          const probs = D.problemsOf(p.id);
+          const probs = D.problemsOf(p.id).filter(function (x) { return x.core; });
+          const extra = D.problemsOf(p.id).length - probs.length;
           const done = probs.filter(function (x) { return prog[x.slug] && prog[x.slug].status === "solved"; }).length;
-          return '<a class="week-pat" href="#/pattern/' + p.id + '"><span>' + esc(p.name) + '</span><span class="muted">' + done + "/" + probs.length + "</span>" + progressBar(done, probs.length) + "</a>";
+          return '<a class="week-pat" href="#/pattern/' + p.id + '"><span>' + esc(p.name) + '</span><span class="muted">' + done + "/" + probs.length + " core" + (extra ? " · +" + extra + " stretch" : "") + "</span>" + progressBar(done, probs.length) + "</a>";
         }).join("") : '<p class="muted">Re-solve every problem marked ↻ Revisit, timed mock interviews, and system design (see the study plan).</p>') +
         "</div>";
     });
     return '<section class="hero">' +
       '<h1>Learn the <em>pattern</em>, not the answer.</h1>' +
-      '<p class="lead">' + all.length + " LeetCode problems across " + D.roadmap.patterns.length + " patterns, in an 8-week order. Every animated problem shows how to get from brute force to optimal, then runs the Java code line by line.</p>" +
-      '<div class="stats"><div><b>' + solved + "</b><span>solved</span></div><div><b>" + animated + "</b><span>animated so far</span></div><div><b>" + all.length + "</b><span>in the plan</span></div></div>" +
-      progressBar(solved, all.length, "big") +
+      '<p class="lead">' + core.length + " core LeetCode problems (plus " + (all.length - core.length) + " optional stretch) across " + D.roadmap.patterns.length + " patterns, in an 8-week order. Every animated problem shows how to get from brute force to optimal, then runs the Java code line by line.</p>" +
+      '<div class="stats"><div><b>' + coreSolved + " / " + core.length + "</b><span>core solved</span></div><div><b>" + solved + "</b><span>solved in total</span></div><div><b>" + animated + "</b><span>animated so far</span></div></div>" +
+      progressBar(coreSolved, core.length, "big") +
       "</section>" +
       '<section><h2>How to study one problem (45 to 60 minutes)</h2><ol class="method">' +
       "<li><b>Read and stop.</b> Read the problem on the <em>Understand</em> tab. Before scrolling, write the brute force in your head and its complexity.</li>" +
@@ -95,13 +98,14 @@
       "<li><b>Code it yourself</b> on LeetCode in Java without looking. 20 minutes max, then peek at the <em>Java</em> tab.</li>" +
       "<li><b>Mark it.</b> ✓ Solved if you did it alone, ↻ Revisit otherwise. Re-solve Revisit problems after 3 days and 7 days.</li>" +
       "</ol></section>" +
-      '<section><h2>8-week plan</h2><div class="weeks">' + weeks + "</div></section>";
+      '<section><h2>8-week plan</h2><p class="muted">Weekdays: 2 core problems. Weekends: system design. Full schedule with dates and the system design track: <a target="_blank" rel="noopener" href="' + ((D.config && D.config.repo) || "") + '/blob/main/STUDY_PLAN.md">STUDY_PLAN.md ↗</a></p><div class="weeks">' + weeks + "</div></section>";
   }
 
   function problemRow(p, prog) {
     const st = prog[p.slug] ? prog[p.slug].status : "";
     return "<tr><td class=\"muted\">" + p.number + '</td><td><a href="#/problem/' + p.slug + '">' + esc(p.title) + "</a>" +
       (D.isAnimated(p.slug) ? ' <span class="badge">animated</span>' : "") + "</td>" +
+      "<td>" + (p.core ? '<span class="core">core</span>' : '<span class="muted">stretch</span>') + "</td>" +
       '<td><span class="diff d' + p.difficulty + '">' + D.diffName[p.difficulty] + "</span></td>" +
       '<td><span class="sb-status ' + st + '"></span> ' + (st || "") + "</td>" +
       '<td><a class="ext" target="_blank" rel="noopener" href="' + D.leetcodeUrl(p.slug) + '">LeetCode ↗</a></td></tr>';
@@ -116,7 +120,7 @@
       "<h1>" + esc(info.name) + '</h1><p class="lead">' + esc(info.blurb) + "</p>" +
       '<div class="row">' + progressBar(done, probs.length) + '<span class="muted">' + done + " / " + probs.length + " solved</span></div>" +
       '<div id="pattern-module"></div>' +
-      '<section><h2>Problems in study order</h2><table class="ptable"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Status</th><th></th></tr></thead><tbody>' +
+      '<section><h2>Problems in study order</h2><table class="ptable"><thead><tr><th>#</th><th>Problem</th><th>Plan</th><th>Level</th><th>Status</th><th></th></tr></thead><tbody>' +
       probs.map(function (p) { return problemRow(p, prog); }).join("") + "</tbody></table></section>";
     const mod = await D.loadPattern(id).catch(function () { return null; });
     const host = $("#pattern-module", root);
