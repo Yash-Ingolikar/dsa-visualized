@@ -2,6 +2,55 @@
 window.DSA = window.DSA || {};
 DSA.manifest = {
  "problems": {
+  "contains-duplicate": {
+   "path": "problems/arrays-hashing/contains-duplicate.js",
+   "number": 217,
+   "title": "Contains Duplicate",
+   "difficulty": "E",
+   "pattern": "arrays-hashing"
+  },
+  "group-anagrams": {
+   "path": "problems/arrays-hashing/group-anagrams.js",
+   "number": 49,
+   "title": "Group Anagrams",
+   "difficulty": "M",
+   "pattern": "arrays-hashing"
+  },
+  "longest-consecutive-sequence": {
+   "path": "problems/arrays-hashing/longest-consecutive-sequence.js",
+   "number": 128,
+   "title": "Longest Consecutive Sequence",
+   "difficulty": "M",
+   "pattern": "arrays-hashing"
+  },
+  "product-of-array-except-self": {
+   "path": "problems/arrays-hashing/product-of-array-except-self.js",
+   "number": 238,
+   "title": "Product of Array Except Self",
+   "difficulty": "M",
+   "pattern": "arrays-hashing"
+  },
+  "top-k-frequent-elements": {
+   "path": "problems/arrays-hashing/top-k-frequent-elements.js",
+   "number": 347,
+   "title": "Top K Frequent Elements",
+   "difficulty": "M",
+   "pattern": "arrays-hashing"
+  },
+  "two-sum": {
+   "path": "problems/arrays-hashing/two-sum.js",
+   "number": 1,
+   "title": "Two Sum",
+   "difficulty": "E",
+   "pattern": "arrays-hashing"
+  },
+  "valid-anagram": {
+   "path": "problems/arrays-hashing/valid-anagram.js",
+   "number": 242,
+   "title": "Valid Anagram",
+   "difficulty": "E",
+   "pattern": "arrays-hashing"
+  },
   "best-time-to-buy-and-sell-stock": {
    "path": "problems/sliding-window/best-time-to-buy-and-sell-stock.js",
    "number": 121,
@@ -137,6 +186,9 @@ DSA.manifest = {
   }
  },
  "patterns": {
+  "arrays-hashing": {
+   "path": "patterns/arrays-hashing.js"
+  },
   "sliding-window": {
    "path": "patterns/sliding-window.js"
   },
