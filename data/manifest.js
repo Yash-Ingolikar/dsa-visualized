@@ -2,6 +2,55 @@
 window.DSA = window.DSA || {};
 DSA.manifest = {
  "problems": {
+  "best-time-to-buy-and-sell-stock": {
+   "path": "problems/sliding-window/best-time-to-buy-and-sell-stock.js",
+   "number": 121,
+   "title": "Best Time to Buy and Sell Stock",
+   "difficulty": "E",
+   "pattern": "sliding-window"
+  },
+  "longest-repeating-character-replacement": {
+   "path": "problems/sliding-window/longest-repeating-character-replacement.js",
+   "number": 424,
+   "title": "Longest Repeating Character Replacement",
+   "difficulty": "M",
+   "pattern": "sliding-window"
+  },
+  "longest-substring-without-repeating-characters": {
+   "path": "problems/sliding-window/longest-substring-without-repeating-characters.js",
+   "number": 3,
+   "title": "Longest Substring Without Repeating Characters",
+   "difficulty": "M",
+   "pattern": "sliding-window"
+  },
+  "minimum-size-subarray-sum": {
+   "path": "problems/sliding-window/minimum-size-subarray-sum.js",
+   "number": 209,
+   "title": "Minimum Size Subarray Sum",
+   "difficulty": "M",
+   "pattern": "sliding-window"
+  },
+  "minimum-window-substring": {
+   "path": "problems/sliding-window/minimum-window-substring.js",
+   "number": 76,
+   "title": "Minimum Window Substring",
+   "difficulty": "H",
+   "pattern": "sliding-window"
+  },
+  "permutation-in-string": {
+   "path": "problems/sliding-window/permutation-in-string.js",
+   "number": 567,
+   "title": "Permutation in String",
+   "difficulty": "M",
+   "pattern": "sliding-window"
+  },
+  "sliding-window-maximum": {
+   "path": "problems/sliding-window/sliding-window-maximum.js",
+   "number": 239,
+   "title": "Sliding Window Maximum",
+   "difficulty": "H",
+   "pattern": "sliding-window"
+  },
   "3sum": {
    "path": "problems/two-pointers/3sum.js",
    "number": 15,
@@ -88,6 +137,9 @@ DSA.manifest = {
   }
  },
  "patterns": {
+  "sliding-window": {
+   "path": "patterns/sliding-window.js"
+  },
   "two-pointers": {
    "path": "patterns/two-pointers.js"
   }

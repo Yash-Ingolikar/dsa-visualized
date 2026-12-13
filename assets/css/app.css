@@ -151,7 +151,7 @@ pre.code, .pl-code { font-variant-ligatures: none; font-family: var(--mono); fon
 .vz-presets button { font-size: 12.5px; padding: 3px 10px; }
 .vz-summary { margin-top: 12px; color: #c9cfdc; font-size: 14px; }
 .vz-error { color: var(--bad); margin-top: 8px; font-size: 14px; }
-.player { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 14px; margin-top: 14px; }
+.player { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 14px; margin-top: 14px; }
 .pl-main { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; min-height: 380px; }
 .pl-stage { padding: 18px 18px 6px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
 .pl-narr { border-top: 1px solid var(--line); padding: 14px 18px; }
